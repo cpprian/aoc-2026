@@ -16,8 +16,8 @@ fn main() {
         .and_then(|s| s.parse().ok())
         .expect("usage: cargo run --release -- <number of day>");
 
-    let input = std::fs::read_to_string(format!("inputs/day{day:02}.txt"))
-        .expect("file day{day:02}.txt does not exist");
+    let input =
+        std::fs::read_to_string(format!("inputs/day{day}.txt")).expect("file does not exist");
 
     run("part1", day1::part1, &input);
 }

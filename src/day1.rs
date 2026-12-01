@@ -1,6 +1,18 @@
+use std::collections::HashMap;
+
 pub fn part1(input: &str) -> u64 {
-    let _ = input;
-    todo!()
+    let ids: Vec<&str> = input.lines().collect();
+
+    let mut counts: HashMap<&str, u64> = HashMap::new();
+    for id in ids {
+        *counts.entry(id).or_default() += 1;
+    }
+
+    for (id, count) in counts {
+        println!("{id}={count}");
+    }
+
+    0
 }
 
 #[cfg(test)]
