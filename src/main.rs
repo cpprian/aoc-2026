@@ -20,4 +20,5 @@ fn main() {
         std::fs::read_to_string(format!("inputs/day{day}.txt")).expect("file does not exist");
 
     run("part1", day1::part1, &input);
+    run("part2", day1::part2, &input);
 }

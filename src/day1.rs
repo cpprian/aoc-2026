@@ -1,4 +1,4 @@
-use std::cmp::Ordering;
+use std::cmp::{Ordering, Reverse};
 use std::collections::{BinaryHeap, HashMap};
 
 const K: u32 = 3;
@@ -49,6 +49,10 @@ pub fn part1(input: &str) -> u64 {
     total
 }
 
+pub fn part2(input: &str) -> u64 {
+    todo!()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -78,5 +82,10 @@ mod tests {
     #[test]
     fn part1_example() {
         assert_eq!(part1(EXAMPLE), 186_276);
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), 193_050);
     }
 }
