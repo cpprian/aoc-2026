@@ -27,11 +27,19 @@ impl PartialOrd for Node<'_> {
     }
 }
 
-pub fn part1(input: &str) -> u64 {
+fn count_id_occurences(input: &str) -> HashMap<&str, u64> {
     let mut counts: HashMap<&str, u64> = HashMap::new();
     for id in input.lines() {
         *counts.entry(id).or_default() += 1;
     }
+
+    counts
+}
+
+// TODO: add generic function that return total from node or reverse<node>
+
+pub fn part1(input: &str) -> u64 {
+    let counts = count_id_occurences(input);
 
     let mut heap = BinaryHeap::<Node>::new();
     for (id, count) in counts {
@@ -50,7 +58,22 @@ pub fn part1(input: &str) -> u64 {
 }
 
 pub fn part2(input: &str) -> u64 {
-    todo!()
+    let counts = count_id_occurences(input);
+
+    let mut heap = BinaryHeap::<Reverse<Node>>::new();
+    for (id, count) in counts {
+        heap.push(Reverse(Node { id, count }));
+    }
+
+    let mut total = 1;
+    for _ in 0..K {
+        match heap.pop().unwrap().0.id.parse::<u64>() {
+            Ok(common) => total *= common,
+            Err(_) => panic!(),
+        }
+    }
+
+    total
 }
 
 #[cfg(test)]
