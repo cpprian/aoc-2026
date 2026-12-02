@@ -2,6 +2,10 @@ use std::fmt::Display;
 use std::time::Instant;
 
 mod day1;
+mod day2;
+
+const PART1: &str = "part1";
+const PART2: &str = "part2";
 
 fn run<T: Display>(name: &str, f: impl Fn(&str) -> T, input: &str) {
     let start = Instant::now();
@@ -19,6 +23,17 @@ fn main() {
     let input =
         std::fs::read_to_string(format!("inputs/day{day}.txt")).expect("file does not exist");
 
-    run("part1", day1::part1, &input);
-    run("part2", day1::part2, &input);
+    match day {
+        1 => {
+            run(PART1, day1::part1, &input);
+            run(PART2, day1::part2, &input);
+        },
+        2 => {
+            run(PART1, day2::part2, &input);
+            // run(PART2, day2::part2, &input);
+        },
+        _ => {
+            todo!();
+        }
+    }
 }
