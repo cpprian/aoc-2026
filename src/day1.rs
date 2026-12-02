@@ -1,18 +1,52 @@
-use std::collections::HashMap;
+use std::cmp::Ordering;
+use std::collections::{BinaryHeap, HashMap};
+
+const K: u32 = 3;
+
+#[derive(Eq)]
+struct Node<'a> {
+    id: &'a str,
+    count: u64,
+}
+
+impl Ord for Node<'_> {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.count.cmp(&other.count)
+    }
+}
+
+impl PartialEq for Node<'_> {
+    fn eq(&self, other: &Self) -> bool {
+        self.count == other.count
+    }
+}
+
+impl PartialOrd for Node<'_> {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
 
 pub fn part1(input: &str) -> u64 {
-    let ids: Vec<&str> = input.lines().collect();
-
     let mut counts: HashMap<&str, u64> = HashMap::new();
-    for id in ids {
+    for id in input.lines() {
         *counts.entry(id).or_default() += 1;
     }
 
+    let mut heap = BinaryHeap::<Node>::new();
     for (id, count) in counts {
-        println!("{id}={count}");
+        heap.push(Node { id, count });
     }
 
-    0
+    let mut total = 1;
+    for _ in 0..K {
+        match heap.pop().unwrap().id.parse::<u64>() {
+            Ok(common) => total *= common,
+            Err(_) => panic!(),
+        }
+    }
+
+    total
 }
 
 #[cfg(test)]
