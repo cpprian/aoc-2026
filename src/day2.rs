@@ -11,10 +11,24 @@ enum State {
     V,
 }
 
+impl State {
+    fn map_str_to_state(state: char) -> State {
+        match state {
+            'r' => State::R,
+            'o' => State::O,
+            'y' => State::Y,
+            'g' => State::G,
+            'b' => State::B,
+            'v' => State::V,
+            _ => panic!(),
+        }
+    }
+}
+
 pub fn part1(input: &str) -> u64 {
-    let prev_state = State::R;
-    let curr_state = State::R;
-    let total = 0;
+    let mut prev_state = State::R;
+    let mut curr_state = State::R;
+    let mut total = 0;
 
     let mut mstate = [[0_usize; ROW]; COL];
     mstate[0][0] = MAX_STEP;
@@ -32,9 +46,11 @@ pub fn part1(input: &str) -> u64 {
         }
     }
 
-    println!("mstate: {mstate:#?}");
+    for state in input.chars() {
+        curr_state = State::map_str_to_state(state);
 
-    for state in input.chars() {}
+        prev_state = curr_state;
+    }
 
     total
 }
