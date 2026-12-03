@@ -27,11 +27,11 @@ fn main() {
         1 => {
             run(PART1, day1::part1, &input);
             run(PART2, day1::part2, &input);
-        },
+        }
         2 => {
-            run(PART1, day2::part2, &input);
+            run(PART1, day2::part1, &input);
             // run(PART2, day2::part2, &input);
-        },
+        }
         _ => {
             todo!();
         }

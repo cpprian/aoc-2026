@@ -1,7 +1,9 @@
 const ROW: usize = 6;
 const COL: usize = 6;
-const MAX_STEP: usize = 6;
+const MAX_STEP: u64 = 6;
 
+#[repr(usize)]
+#[derive(Copy, Clone, Debug)]
 enum State {
     R,
     O,
@@ -20,7 +22,10 @@ impl State {
             'g' => State::G,
             'b' => State::B,
             'v' => State::V,
-            _ => panic!(),
+            _ => {
+                println!("something: {state}");
+                panic!();
+            }
         }
     }
 }
@@ -28,13 +33,13 @@ impl State {
 pub fn part1(input: &str) -> u64 {
     let mut prev_state = State::R;
     let mut curr_state = State::R;
-    let mut total = 0;
+    let mut total: u64 = 0;
 
-    let mut mstate = [[0_usize; ROW]; COL];
+    let mut mstate = [[0_u64; ROW]; COL];
     mstate[0][0] = MAX_STEP;
 
     for c in 1..COL {
-        mstate[0][c] = c;
+        mstate[0][c] = c as u64;
     }
     for r in 1..ROW {
         for c in 0..COL {
@@ -48,6 +53,8 @@ pub fn part1(input: &str) -> u64 {
 
     for state in input.chars() {
         curr_state = State::map_str_to_state(state);
+
+        total += mstate[prev_state as usize][curr_state as usize];
 
         prev_state = curr_state;
     }
